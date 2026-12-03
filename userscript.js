@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Pathbuilder Español
 // @namespace    https://github.com/kulltrumpet/Pathbuilder-Espanol
-// @version      1.06.00
+// @version      1.07.00
 // @description  Pathbuilder traducido a español
 // @author       Kull Trumpet
 
@@ -325,6 +325,7 @@ DB. support functions
             [/\bunselected feats up to this level in your character plan\b/i, "dotes no seleccionadas hasta tu nivel actual en tu plan del personaje"],
             [/\bGeneral Feats\b/, "Dotes generales"],
             [/\bSkill Feats\b/, "Dotes de habilidad"],
+            [/\bArchetype Feats\b/, "Dotes de arquetipo"],
             [/\bVersatile Heritage Feats\b/, "Dotes de herencia versátil"],
 
             [/\bElf Feats\b/, "Dotes de elfo"],
@@ -942,7 +943,7 @@ DB. support functions
             [/\bRaging Resistance\b/, "Resistencia furiosa"],
             [/\bInstinct\b/, "Instinto"],
             [/\bRage\b/, "Furia"],
-            [/You aren't fatigued or raging. You tap into your inner fury and begin raging\. You gain a number of temporary Hit Points equal to your level plus your Constitution modifier\. While you are raging:/, "No estás fatigado ni en furia."],
+            [/You aren't fatigued or raging. You tap into your inner fury and begin raging\. You gain a number of temporary Hit Points equal to your level plus your Constitution modifier\. While you are raging:/, "No estás fatigado ni en furia. Aprovechas tu ira interior y comienzas a enfurecerte. Obtienes tantos Puntos de Golpe temporales como tu nivel más tu modificador por Constitución. Mientras estás en furia:"],
             [/Quick-Tempered/, "Temperamental"],
             [/You roll initiative./, "Tiras iniciativa."],
             [/You are not encumbered or wearing heavy armor./, "No estás impedido ni llevas puesta una armadura pesada."],
@@ -1224,6 +1225,10 @@ DB. support functions
             [/\bWeapon Proficiency\b/, "Competencia con armas"],
             [/You can select this feat more than once. Each time you do, you become trained in an advanced weapon./, "Puedes seleccionar esta dote más de una vez. Cada vez que lo haces, obtienes el rango entrenado en una arma avanzada."],
             [/While you have your shield raised, you would take physical damage \(bludgeoning, piercing, or slashing\) from an attack\./, "Podrías sufrir daño debido a un ataque físico (contundente, perforante o cortante) cuando tienes el escudo alzado."],
+
+            // archetypes
+            [/Dual-Weapon Dedication/, "Dedicación de combatiente con dos armas"],
+            [/Dual-Weapon Warrior Dedication/, "Dedicación de combatiente con dos armas"],
 
             // focus spells
             [/Courageous Anthem/, "Himno valeroso"],
@@ -2223,6 +2228,7 @@ DB. support functions
             [/\bHealing Potion \(Major\)/, "Poción curativa superior"],
             [/\bHoly Water\b/, "Agua bendita"],
             [/\bUnholy Water\b/, "Agua sacrílega"],
+            [/\bSilver Salve\b/, "Ungüento de plata"],
             [/\bRemaining Slots\b/, "Espacios restantes"],
             [/\bFundamental Runes\b/, "Runas fundamentales"],
             [/\bHandwraps of Mighty Blows\b/, "Vendas de golpes poderosos"],
@@ -2737,6 +2743,7 @@ DB. support functions
             [/\bmaster in\b/, "rango maestro en"],
             [/\blegendary in\b/, "rango legendario en"],
             [/\bat least one skill\b/, "por lo menos una habilidad"],
+            [/\bOnly Trained\b/, "solo entrenado"],
 
             [/\bLANGUAGES\b/, "IDIOMAS"],
 
@@ -2858,6 +2865,8 @@ DB. support functions
 
             [/\bconcentrate\b/, "concentrar"],
             [/\bConcentrate\b/, "Concentrar"],
+            [/\bmanipulate\b/, "manipular"],
+            [/\bManipulate\b/, "Manipular"],
             [/\btradition\b/, "tradición"],
             [/\bTradition\b/, "Tradición"],
             [/\barcane\b/, "arcana"],
@@ -3289,6 +3298,10 @@ DB. support functions
             [/\bGeneral Feats\b/, "Dotes generales"],
             [/\bArchetype Skill Feats\b/, "Dotes de arquetipo de habilidad"],
             [/\bSkill Feats\b/, "Dotes de habilidad"],
+
+            [/\bArchetype Class Feats\b/, "Dotes de arquetipo de clase"],
+            [/\bClass Feats\b/, "Dotes de clase"],
+            [/\bDedication Feats\b/, "Dotes de dedicación"],
             [/\bAll Feats\b/, "Todas dotes"],
 
             [/\bAll\b/, "Todas"],
@@ -4251,6 +4264,9 @@ DB. support functions
             [/Your body can withstand more punishment than most before succumbing. Increase your maximum Hit Points by your level. You reduce the DC of recovery checks by 1./, "Tu cuerpo puede resistir más castigo que la mayoría antes de sucumbir. Incrementa tus Puntos de Golpe máximos en una cantidad igual a tu nivel. Reduces en 1 la CD de las pruebas de recuperación (pág. 411)."],
             [/You become trained in all martial weapons. If you were already trained in all martial weapons, you become trained in one advanced weapon of your choice. If you are at least 11th level, you also become an expert in these weapons./, "Obtienes el rango entrenado en todas las armas marciales. Si ya estabas entrenado en todas las armas marciales, obtienes el rango entrenado en una arma avanzada a tu elección. Si eres por lo menos de 11.º nivel, obtienes también el rango experto en dichas armas."],
 
+            // archetype descriptions
+            [/You're exceptional in your use of two weapons\. You gain the Double Slice fighter feat\./, "Eres excepcional en el uso de dos armas. Obtienes la dote de guerrero Doble tajo (Manual de juego, 166)."],
+
             // focus spell descriptions
             [/Your glorious singing mends wounds and provides a temporary respite from harm. The target gains fast healing/, "Tu glorioso cántico remienda las heridas y proporciona un respiro temporal contra el dolor. El objetivo obtiene curación rápida"],
             [/When you Cast the Spell and the first time each round you Sustain the Spell, the target gains/, "Cuando Lanzas el conjuro y la primera vez cada asalto en que lo Mantienes, el objetivo obtiene"],
@@ -4589,7 +4605,6 @@ DB. support functions
             [/The wounded condition ends if someone successfully restores Hit Points to you using Treat Wounds, or if you are restored to full Hit Points by any means and rest for 10 minutes\./i, "El estado herido acaba si alguien te restablece con éxito Puntos de Golpe utilizando Tratar heridas, o bien si te restablecen a tus Puntos de Golpe completos por cualquier medio y descansas durante 10 minutos."],
 
             // magic item descriptions
-            [/held in 1 hand/, "sostenida con 1 mano"],
             [/A healing potion is a vial of a ruby-red liquid that imparts a tingling sensation as the drinker's wounds heal rapidly\. When you drink a healing potion, you regain the listed number of Hit Points\./, "Una poción curativa es un frasco de un líquido rojo rubí que imparte una sensación de hormigueo mientras las heridas del bebedor se curan rápidamente. Cuando la bebes, recuperas el número de Puntos de Golpe indicado."],
             [/The potion restores 1d8 Hit Points\./, "La poción restablece 1d8 Puntos de Golpe."],
             [/The potion restores 2d8\+5 Hit Points\./, "La poción restablece 2d8+5 Puntos de Golpe."],
@@ -4598,6 +4613,7 @@ DB. support functions
             [/The potion restores 8d8\+30 Hit Points\./, "La poción restablece 8d8+30 Puntos de Golpe."],
             [/This vial contains water blessed by a benevolent deity\. You activate a vial of holy water by throwing it as a Strike\. It’s a simple thrown weapon with a range increment of 20 feet\. Holy water deals 1d6 spirit damage and 1 spirit splash damage\. Holy water can damage only creatures with the unholy trait\./, "Este vial contiene agua bendecida por un dios benévolo. Activas un vial de agua bendita arrojándolo como un Golpe. Es una arma arrojadiza simple con un incremento de rango de distancia de 20 pies (6 m). El agua bendita inflige 1d6 daño espiritual y 1 daño espiritual por salpicadura. El agua bendita solo puede dañar a criaturas con el rasgo sacrílego."],
             [/A malicious deity’s malice lies within this vial of water\. You activate a vial of unholy water by throwing it as a Strike\. It’s a simple thrown weapon with a range increment of 20 feet\. Unholy water deals 1d6 spirit damage and 1 spirit splash damage\. Unholy water can damage only creatures with the holy trait\./, "La malicia de un dios maligno yace en este vial de agua. Activas un vial de agua sacrílega arrojándolo como un Golpe. Es una arma arrojadiza sencilla con un incremento de rango de distancia de 20 pies (6 m). El agua sacrílega inflige 1d6 daño espiritual y 1 daño espiritual por salpicadura. El agua sacrílega solo puede dañar a criaturas con el rasgo sagrado."],
+            [/You can slather this silvery paste onto one melee or ranged weapon, or 10 pieces of ammunition\. Silver salve spoils quickly, so you must use a vial all at once\. For the next hour, the weapon or ammunition counts as silver instead of its normal precious material \(such as cold iron\) for any physical damage it deals\./, "Puedes untar esta pasta plateada en un arma cuerpo a cuerpo o a distancia, o en 10 piezas de munición. El ungüento de plata se estropea rápidamente, por lo que debes usar un vial de una vez. Durante la siguiente hora, el arma o la munición cuenta como plata en lugar de su material precioso normal (como el hierro frío) a efectos de calcular cualquier daño físico que inflija."],
             [/As you invest these embroidered strips of cloth, you must meditate and slowly wrap them around your hands\. These handwraps have weapon runes etched into them to give your unarmed attacks the benefits of those runes, making your unarmed attacks work like magic weapons\. For example, \+1 striking handwraps of mighty blows would give you a \+1 item bonus to attack rolls with your unarmed attacks and increase the damage of your unarmed attacks from one weapon die to two \(normally 2d4 instead of 1d4, but if your fists have a different weapon damage die or you have other unarmed attacks, use two of that die size instead\)\. You can upgrade, add, and transfer runes to and from the handwraps just as you would for a weapon, and you can attach talismans to the handwraps\. Treat the handwraps as melee weapons of the brawling group with light Bulk for these purposes\. Property runes apply only when they would be applicable to the unarmed attack you're using\. For example, a property that must be applied to a slashing weapon wouldn't function when you attacked with a fist, but you would gain its benefits if you attacked with a claw or some other slashing unarmed attack\. The entries below list the most typical combinations of fundamental runes\./, "Cuando invistes estas tiras de tela bordadas, has de meditar y envolverlas lentamente alrededor de tus manos. Estas vendas tienen runas de arma grabadas en ellas para conceder a tus ataques sin arma los beneficios de dichas runas, haciendo que funcionen como armas mágicas. Por ejemplo, las vendas de golpes poderosos +1 de golpe te otorgarían un bonificador +1 por objeto a las tiradas de ataque de tus ataques sin arma y aumentarían el daño de tus ataques sin arma de 1 dado de arma a 2 (normalmente 2d4 en vez de 1d4, pero si tus puños tienen un dado de daño de arma diferente o tienes otros ataques sin arma, usa 2 de ese tamaño de dado en su lugar). Puedes mejorar, añadir y transferir runas a las vendas y desde ellas igual que harías con una arma y puedes fijarles talismanes. A dichos efectos, se consideran armas cuerpo a cuerpo del grupo pelea con Impedimenta ligera. Las runas de propiedad solo se aplican cuando serían aplicables al ataque sin arma que estás utilizando. Por ejemplo, una propiedad que tiene que aplicarse a una arma cortante no funcionaría cuando atacas con un puño, pero obtendrías sus beneficios si atacas con una garra o algún otro ataque sin arma cortante."],
             [/\[Pathbuilder - apply runes to your chosen unarmed attack in the weapons tab as necessary\]\./, "[Pathbuilder - aplica las runas a tus ataques sin armas en la pestaña \'Armas\' como sea necesario]"],
             [/Magical enhancements make this weapon strike true\./, "Las mejoras mágicas hacen que esta arma golpee certeramente."],
@@ -5054,6 +5070,8 @@ DB. support functions
             [/\boccult\b/, "ocultismo"],
 
             [/\bPrice\b/i, "Precio"],
+            [/held in 1 hand/, "sostenido con 1 mano"],
+            [/held in 2 hands/, "sostenido con 2 manos"],
             [/\bHands\b/i, "Manos"],
             [/\bBulk\b/i, "Impedimenta"],
             [/\bUsage\b/i, "Usanza"],
@@ -5162,7 +5180,6 @@ DB. support functions
             [/-foot cone/, " pies cono"],
             [/-foot emanation/, " pies emanación"],
             [/worn gloves/, "guantes puestos"],
-
             [/\bconcentrate\b/, "concentrar"],
 
             [/\bSkill\b/, "Habilidad"],
