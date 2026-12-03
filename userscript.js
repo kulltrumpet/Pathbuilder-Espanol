@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Pathbuilder Español
 // @namespace    https://github.com/kulltrumpet/Pathbuilder-Espanol
-// @version      1.04.00
+// @version      1.06.00
 // @description  Pathbuilder traducido a español
 // @author       Kull Trumpet
 
@@ -723,8 +723,6 @@ DB. support functions
             [/\bAdvanced Domain Power\b/, "Conjuro de dominio avanzado"],
             [/\bDomain\b/, "Dominio"],
             [/\bSanctification\b/, "Santificación"],
-            [/\bUnholy\b/, "Sacrílego"],
-            [/\bHoly\b/, "Sagrado"],
             [/\bNeither\b/, "Ninguna"],
             [/\bEdicts\b/, "Edictos"],
             [/\bAnathema\b/, "Anatemas"],
@@ -2217,12 +2215,34 @@ DB. support functions
             [/\bLock\b/, "Cerrar"], // the spell
             [/\bFleet\b/, "Pies ligeros"],
 
+            // magic items
+            [/\bHealing Potion \(Minor\)/, "Poción curativa inferior"],
+            [/\bHealing Potion \(Lesser\)/, "Poción curativa menor"],
+            [/\bHealing Potion \(Moderate\)/, "Poción curativa moderada"],
+            [/\bHealing Potion \(Greater\)/, "Poción curativa mayor"],
+            [/\bHealing Potion \(Major\)/, "Poción curativa superior"],
+            [/\bHoly Water\b/, "Agua bendita"],
+            [/\bUnholy Water\b/, "Agua sacrílega"],
+            [/\bRemaining Slots\b/, "Espacios restantes"],
+            [/\bFundamental Runes\b/, "Runas fundamentales"],
+            [/\bHandwraps of Mighty Blows\b/, "Vendas de golpes poderosos"],
+            [/\bWeapon Potency \+1\b/, "Potencia +1 para arma"],
+            [/\bWeapon Potency \+1\b/, "Potencia +1 para arma"],
+            [/\bWeapon Potency \+2\b/, "Potencia +2 para arma"],
+            [/\bWeapon Potency \+3\b/, "Potencia +3 para arma"],
+            [/\bWeapon Striking \(Greater\)\b/, "De golpe mayor"],
+            [/\bGreater Striking\b/, "De golpe mayor"],
+            [/\bWeapon Striking \(Major\)\b/, "De golpe superior"],
+            [/\bMajor Striking\b/, "De golpe superior"],
+            [/\bWeapon Striking\b/, "De golpe"],
+
             // weapons
             [/\bAlchemical Bomb\b/, "Bomba alquímica"],
             [/\bArbalest\b/, "Arbalesta"],
             [/\bArrows\b/, "Flechas"],
             [/\bBastard Sword\b/, "Espada bastarda"],
             [/\bBattle Axe\b/, "Hacha de batalla"],
+            [/\bBlowgun Darts\b/, "Dardos de cerbatana"],
             [/\bBlowgun\b/, "Cerbatana"],
             [/\bBo Staff\b/, "Bastón bo"],
             [/\bBola\b/, "Boleadoras"],
@@ -2316,6 +2336,7 @@ DB. support functions
             [/\bFull Plate\b/, "Armadura completa"],
             [/\bSplint Mail\b/, "Armadura laminada"],
             [/\bHalf Plate\b/, "Placas y mallas"],
+            [/\bElven Chain\b/, "Malla élfica"],
 
             [/\bCloth\b/, "Ropa"],
             [/\bPlate\b/, "Placas"],
@@ -2813,6 +2834,8 @@ DB. support functions
             [/\bFlourish\b/, "Floritura"],
             [/\bFortune\b/, "Fortuna"],
             [/\bfortune\b/, "fortuna"],
+            [/\bHoly\b/, "Sagrado"],
+            [/\bUnholy\b/, "Sacrílego"],
 
             [/\bAcrobatics\b/, "Acrobacias"],
             [/\bArcana\b/, "Arcanos"],
@@ -3064,6 +3087,8 @@ DB. support functions
             [/\bChange\b/, "Cambiar"],
             [/\bSwap\b/, "Intercambiar"],
             [/\bRestore\b/, "Restaurar"],
+            [/\bPotency\b/, "Potencia"],
+            [/\bStriking\b/, "De golpe"],
             [/\bHit\b/, "Acertar"],
             [/\bDamage\b/, "Daño"],
             [/\bHealed\b/, "Curado"],
@@ -3211,7 +3236,10 @@ DB. support functions
             [/\bCuración\b/, "Healing"],
             [/\bFloritura\b/, "Flourish"],
             [/\bFuria\b/, "Rage"],
+            [/\bLuz\b/, "Light"],
             [/\bMiedo\b/, "Fear"],
+            [/\bSagrado\b/, "Holy"],
+            [/\bSacrílego\b/, "Unholy"],
         ];
 
         // specialized rules for optimization and to handle multiple Spanish words for one English word
@@ -4560,6 +4588,28 @@ DB. support functions
             [/You have been seriously injured\. If you lose the dying condition and do not already have the wounded condition, you become wounded 1\. If you already have the wounded condition when you lose the dying condition, your wounded condition value increases by 1\. If you gain the dying condition while wounded, increase your dying condition value by your wounded value\./i, "Has sufrido una herida grave. Si pierdes el estado moribundo y aún no tienes el estado herido, quedas herido 1. Si ya tenías el estado herido cuando pierdes el estado moribundo, el valor de tu estado herido se incrementa en 1. Si sufres el estado moribundo mientras estás herido, incrementa el valor de tu estado moribundo en tu valor de herido."],
             [/The wounded condition ends if someone successfully restores Hit Points to you using Treat Wounds, or if you are restored to full Hit Points by any means and rest for 10 minutes\./i, "El estado herido acaba si alguien te restablece con éxito Puntos de Golpe utilizando Tratar heridas, o bien si te restablecen a tus Puntos de Golpe completos por cualquier medio y descansas durante 10 minutos."],
 
+            // magic item descriptions
+            [/held in 1 hand/, "sostenida con 1 mano"],
+            [/A healing potion is a vial of a ruby-red liquid that imparts a tingling sensation as the drinker's wounds heal rapidly\. When you drink a healing potion, you regain the listed number of Hit Points\./, "Una poción curativa es un frasco de un líquido rojo rubí que imparte una sensación de hormigueo mientras las heridas del bebedor se curan rápidamente. Cuando la bebes, recuperas el número de Puntos de Golpe indicado."],
+            [/The potion restores 1d8 Hit Points\./, "La poción restablece 1d8 Puntos de Golpe."],
+            [/The potion restores 2d8\+5 Hit Points\./, "La poción restablece 2d8+5 Puntos de Golpe."],
+            [/The potion restores 3d8\+10 Hit Points\./, "La poción restablece 3d8+10 Puntos de Golpe."],
+            [/The potion restores 6d8\+20 Hit Points\./, "La poción restablece 6d8+20 Puntos de Golpe."],
+            [/The potion restores 8d8\+30 Hit Points\./, "La poción restablece 8d8+30 Puntos de Golpe."],
+            [/This vial contains water blessed by a benevolent deity\. You activate a vial of holy water by throwing it as a Strike\. It’s a simple thrown weapon with a range increment of 20 feet\. Holy water deals 1d6 spirit damage and 1 spirit splash damage\. Holy water can damage only creatures with the unholy trait\./, "Este vial contiene agua bendecida por un dios benévolo. Activas un vial de agua bendita arrojándolo como un Golpe. Es una arma arrojadiza simple con un incremento de rango de distancia de 20 pies (6 m). El agua bendita inflige 1d6 daño espiritual y 1 daño espiritual por salpicadura. El agua bendita solo puede dañar a criaturas con el rasgo sacrílego."],
+            [/A malicious deity’s malice lies within this vial of water\. You activate a vial of unholy water by throwing it as a Strike\. It’s a simple thrown weapon with a range increment of 20 feet\. Unholy water deals 1d6 spirit damage and 1 spirit splash damage\. Unholy water can damage only creatures with the holy trait\./, "La malicia de un dios maligno yace en este vial de agua. Activas un vial de agua sacrílega arrojándolo como un Golpe. Es una arma arrojadiza sencilla con un incremento de rango de distancia de 20 pies (6 m). El agua sacrílega inflige 1d6 daño espiritual y 1 daño espiritual por salpicadura. El agua sacrílega solo puede dañar a criaturas con el rasgo sagrado."],
+            [/As you invest these embroidered strips of cloth, you must meditate and slowly wrap them around your hands\. These handwraps have weapon runes etched into them to give your unarmed attacks the benefits of those runes, making your unarmed attacks work like magic weapons\. For example, \+1 striking handwraps of mighty blows would give you a \+1 item bonus to attack rolls with your unarmed attacks and increase the damage of your unarmed attacks from one weapon die to two \(normally 2d4 instead of 1d4, but if your fists have a different weapon damage die or you have other unarmed attacks, use two of that die size instead\)\. You can upgrade, add, and transfer runes to and from the handwraps just as you would for a weapon, and you can attach talismans to the handwraps\. Treat the handwraps as melee weapons of the brawling group with light Bulk for these purposes\. Property runes apply only when they would be applicable to the unarmed attack you're using\. For example, a property that must be applied to a slashing weapon wouldn't function when you attacked with a fist, but you would gain its benefits if you attacked with a claw or some other slashing unarmed attack\. The entries below list the most typical combinations of fundamental runes\./, "Cuando invistes estas tiras de tela bordadas, has de meditar y envolverlas lentamente alrededor de tus manos. Estas vendas tienen runas de arma grabadas en ellas para conceder a tus ataques sin arma los beneficios de dichas runas, haciendo que funcionen como armas mágicas. Por ejemplo, las vendas de golpes poderosos +1 de golpe te otorgarían un bonificador +1 por objeto a las tiradas de ataque de tus ataques sin arma y aumentarían el daño de tus ataques sin arma de 1 dado de arma a 2 (normalmente 2d4 en vez de 1d4, pero si tus puños tienen un dado de daño de arma diferente o tienes otros ataques sin arma, usa 2 de ese tamaño de dado en su lugar). Puedes mejorar, añadir y transferir runas a las vendas y desde ellas igual que harías con una arma y puedes fijarles talismanes. A dichos efectos, se consideran armas cuerpo a cuerpo del grupo pelea con Impedimenta ligera. Las runas de propiedad solo se aplican cuando serían aplicables al ataque sin arma que estás utilizando. Por ejemplo, una propiedad que tiene que aplicarse a una arma cortante no funcionaría cuando atacas con un puño, pero obtendrías sus beneficios si atacas con una garra o algún otro ataque sin arma cortante."],
+            [/\[Pathbuilder - apply runes to your chosen unarmed attack in the weapons tab as necessary\]\./, "[Pathbuilder - aplica las runas a tus ataques sin armas en la pestaña \'Armas\' como sea necesario]"],
+            [/Magical enhancements make this weapon strike true\./, "Las mejoras mágicas hacen que esta arma golpee certeramente."],
+            [/Attack rolls with this weapon gain a \+1 item bonus, and the weapon can be etched with one property rune\./, "Las tiradas de ataque con ella obtienen un bonificador +1 por objeto y en el arma se puede grabar una runa de propiedad."],
+            [/Attack rolls with this weapon gain a \+2 item bonus, and the weapon can be etched with two property runes\./, "El bonificador por objeto a las tiradas de ataque es +2 y el arma puede grabarse con dos runas de propiedad."],
+            [/Attack rolls with this weapon gain a \+3 item bonus, and the weapon can be etched with three property runes\./, "El bonificador por objeto a las tiradas de ataque es +3 y el arma puede grabarse con tres runas de propiedad."],
+            [/You can upgrade the weapon potency rune already etched on a weapon to a stronger version, increasing the values of the existing rune to those of the new rune\. The Price of the upgrade is the difference between the two runes' Prices\./, "Puedes mejorar la runa de potencia para arma ya grabada en una arma a una versión más fuerte, aumentando los valores de la existente a los de la nueva. Para ello, has de tener la fórmula de la más potente y el Precio de la mejora es la diferencia entre los de las dos runas."],
+            [/A striking rune stores destructive magic in the weapon, increasing the weapon damage dice it deals to two instead of one\. For instance, a \+1 striking dagger would deal 2d4 damage instead of 1d4 damage\./, "Una runa de golpe almacena magia destructiva en el arma, aumentando los dados de daño que inflige a dos en lugar de uno. Por ejemplo, una daga +1 de golpe infligiría 2d4 daño en lugar de 1d4."],
+            [/A striking rune stores destructive magic in the weapon, increasing the weapon damage dice it deals to three instead of one./, "Una runa de golpe almacena magia destructiva en el arma, aumentando los dados de daño que inflige a tres en lugar de uno."],
+            [/A striking rune stores destructive magic in the weapon, increasing the weapon damage dice it deals to four instead of one./, "Una runa de golpe almacena magia destructiva en el arma, aumentando los dados de daño que inflige a cuatro en lugar de uno."],
+            [/You can upgrade the striking rune already etched on a weapon to a stronger version, increasing the values of the existing rune to those of the new rune\. You must have the formula of the stronger rune to do so, and the Price of the upgrade is the difference between the two runes’ Prices\./, "Puedes mejorar la runa de golpe ya grabada en una arma a una versión más potente, aumentando los valores de la existente a los de la nueva. Para ello, has de tener la fórmula de la más potente y el Precio de la mejora es la diferencia entre los de las dos runas."],
+
             // weapon descriptions
             [/These bombs come in a variety of types and levels of power, but no matter the variety, you throw the bomb at the target and it explodes, unleashing its alchemical blast\./i, "Estas bombas exhiben una gran variedad y niveles de potencia pero, sea cual sea la variedad, arrojas la bomba contra el objetivo y explota, desencadenando su explosión alquímica."],
             [/This large and well-made crossbow requires some training to use effectively, but it’s assembled with a cutting-edge firing mechanism that maximizes its speed, power, and accuracy\./i, "Esta ballesta grande y de buena manufactura requiere algún entrenamiento para usarla de forma efectiva, pero está ensamblada con un mecanismo de disparo de vanguardia, que maximiza su velocidad, su potencia y su precisión."],
@@ -4626,6 +4676,7 @@ DB. support functions
             [/This one-handed curved blade is sharp on one side\./i, "Esta espada curva a una mano sólo está afilada por un lado."],
             [/Derived from a farming tool used to mow down long grains and cereals, this weapon has a long wooden shaft with protruding handles, capped with a curved blade set at a right angle\./i, "Derivada de una herramienta agrícola utilizada para segar granos largos y cereales, esta arma tiene un largo mango de madera con asideros sobresalientes, rematado por una cuchilla curva fijada en ángulo recto."],
             [/Your body produces a nearly endless supply of hard seedpods\. You gain a seedpod ranged unarmed attack with a range increment of 30 feet that deals 1d4 bludgeoning damage\. On a critical hit, a seedpod bursts, issuing forth a tangle of vegetation that imposes a –10-foot circumstance penalty on the target's Speed until the start of your next turn\. Seedpods do not add critical specialization effects\./i, "Tu cuerpo produce un suministro casi interminable de duros tegumentos. Obtienes un ataque sin armas a distancia de tegumento con un incremento de rango de distancia de 30 pies que inflige 1d4 daño contundente. Con un impacto crítico, el tegumento explota, expulsando una maraña de vegetación que impone un penalizador -10 pies por circunstancia a la Velocidad del objetivo hasta el inicio de tu siguiente turno. Los tegumentos no añaden efectos de especialización crítica."],
+            [/Your body produces a nearly endless supply of hard seedpods\. You gain a seedpod ranged unarmed attack with a range increment of 30 feet that deals 1d4 bludgeoning damage\. On a critical hit, a seedpod bursts, issuing forth a tangle of vegetation that imposes a –10-foot circumstance penalty on the target’s Speed until the start of your next turn\. Seedpods do not add critical specialization effects\./i, "Tu cuerpo produce un suministro casi interminable de duros tegumentos. Obtienes un ataque sin armas a distancia de tegumento con un incremento de rango de distancia de 30 pies que inflige 1d4 daño contundente. Con un impacto crítico, el tegumento explota, expulsando una maraña de vegetación que impone un penalizador -10 pies por circunstancia a la Velocidad del objetivo hasta el inicio de tu siguiente turno. Los tegumentos no añaden efectos de especialización crítica."],
             [/A shield bash is not actually a weapon, but a maneuver in which you thrust or swing your shield to hit your foe with an impromptu attack\./i, "Un golpe con el escudo no es en realidad un arma, sino una maniobra en la que empujas o haces girar el escudo para atizar a tu enemigo con un ataque improvisado."],
             [/Typically a round, convex, or conical piece of thick metal attached to the center of a shield, a shield boss increases the bludgeoning damage of a shield bash\./i, "Típicamente una pieza redonda, convexa o cónica de grueso metal fijada en el centro del escudo, un umbo incrementa el daño contundente de un golpe con el escudo."],
             [/These metal spikes are strategically placed on the defensive side of the shield to deal piercing damage with a shield bash\./i, "Estas púas de metal están estratégicamente colocadas en el lado defensivo del escudo para infligir daño perforante mediante un golpe con el mismo."],
@@ -4678,6 +4729,8 @@ DB. support functions
             [/This armor is simply a layer of heavy, quilted cloth, but it is sometimes used because it’s so inexpensive\. Padded armor is easier to damage and destroy than other types of armor\. Heavy armor comes with a padded armor undercoat included in its Price, though it loses the comfort trait when worn under heavy armor\. You can wear just that padded armor undercoat to sleep in, if your heavy armor is destroyed, or when otherwise not wearing the full heavy armor\. This allows you to keep the armor invested and benefit from the power of any runes on the associated heavy armor, but no one else can wear your heavy armor without the padded undercoat\./i, "Esta armadura (NdT: comúnmente denominada gambesón) es simplemente una capa de tela gruesa y guateada, pero a veces se usa porque es muy barata. La ropa acolchada es más fácil de dañar y destruir que otros tipos de armadura. Las armaduras pesadas vienen con una capa interior de ropa acolchada incluida en el Precio, aunque ésta última pierde el rasgo cómoda cuando se lleva bajo una armadura pesada. Para dormir, si tu armadura pesada resulta destruida o cuando por lo demás no llevas la armadura pesada completa, puedes llevar tan sólo tu ropa acolchada. Eso te permite mantener investida la armadura mágica y beneficiarte del poder de cualesquiera runas de la armadura pesada asociada, pero nadie más puede llevar tu armadura pesada sin la capa interior acolchada."],
             [/Adventurers who don’t wear armor travel in durable clothing\. Though it’s not armor and uses your unarmored defense proficiency, it still has a Dex Cap and can grant an item bonus to AC if etched with potency runes\./i, "Los aventureros que no llevan armadura viajan equipados con ropa duradera. Aunque no se trata de armadura y utiliza tu competencia en defensa sin armadura, sigue teniendo un tope por Des y puede conceder un bonificador por objeto a la CA si se le graban runas de potencia"],
             [/Wearing no armor\./i, "No llevas armadura."],
+            [/Elven chain is a chain shirt made of mithral that glitters in even the faintest light. Because it's constructed with small, supple rings, it has no check penalty./, "La malla élfica es un camisote de mallas hecho de plata del amanecer (Manual de dirección pág. 254) que reluce incluso bajo la luz más tenue. Al estar construida con anillos pequeños y flexibles, no tiene penalizador a las pruebas."],
+            [/Created by elven artisans employing ancient crafting techniques, elven chain is exceptionally quiet\. Unlike other chain shirts - even other mithral chain shirts - elven chain does not have the noisy trait\. This suit of armor can be etched with runes like any other mithral chain shirt\./, "Creada por artesanos elfos que emplean antiguas técnicas artesa- nales, la malla élfica es excepcionalmente silenciosa. A diferencia de otros camisotes de mallas (incluso otros camisotes de mallas de plata del amanecer), la malla élfica no tiene el rasgo ruidoso. Esta armadura puede grabarse con runas como cualquier otro camisote de mallas de plata del amanecer."],
 
             // gear descriptions
             [/These four-pronged metal spikes can damage a creature’s feet\. You can scatter caltrops in an empty square adjacent to you with an Interact action\. The first creature that moves into that square must succeed at a DC 14 Acrobatics check or take 1d4 piercing damage and 1 persistent bleed damage\. A creature taking persistent bleed damage from caltrops takes a –5-foot penalty to its Speed\. Spending an Interact action to pluck the caltrops free reduces the DC to stop the bleeding\. Once a creature takes damage from caltrops, enough are ruined that other creatures moving into the square are safe\. Deployed caltrops can be salvaged and reused if no creatures took damage from them\. Otherwise, enough are ruined that they can’t be salvaged\./i, "Estas púas de metal de cuatro puntas pueden dañar los pies de una criatura. Puedes esparcir abrojos en una casilla vacía adyacente a ti con una acción de Interactuar. La primera criatura que se mueve a dicha casilla tiene que superar una prueba de Acrobacias CD 14 o sufrir 1d4 daño perforante y 1 daño persistente por sangrado. Una criatura que sufre daño persistente por sangrado debido a los abrojos sufre un penalizador -5 a su Velocidad. Invertir una acción de Interactuar para quitarse los abrojos reduce la CD para detener el sangrado. Una vez que una criatura haya sufrido daño debido a los abrojos, se habrán gastado los suficientes como para que otras criaturas que muevan a dicha casilla estén seguras. Los abrojos desplegados se pueden recuperar y reutilizar si ninguna criatura sufre daño debido a los mismos. De lo contrario, se gastan tantos que no se puede recuperar nada."],
@@ -4978,6 +5031,25 @@ DB. support functions
             [/Your target can't be more than one size larger than you. You try to knock a creature to the ground. Attempt an Athletics check against the target's Reflex DC./, "El objetivo no puede ser más de una categoría de tamaño mayor que tú. Tratas de tirar al suelo a una criatura. Haz una prueba de Atletismo contra la CD de Reflejos del objetivo."],
             [/You Stride up to your Speed. During this movement, you can try to move through the space of one enemy. Attempt an Acrobatics check against the enemy's Reflex DC as soon as you try to enter its space. You can Tumble Through using Climb, Fly, Swim, or another action instead of Stride in the appropriate environment./, "Das una Zancada hasta tu Velocidad. Durante este movimiento, puedes intentar atravesar el espacio de un enemigo. Haz una prueba de Acrobacias contra la CD de Reflejos de tu enemigo en cuanto vayas a entrar en su espacio. Puedes Pasar haciendo acrobacias utilizando Trepar, Volar, Nadar u otra acción en lugar de Zancada en el entorno apropiado."],
 
+            // skill descriptions
+            [/Acrobatics measures your ability to perform tasks requiring coordination and grace\. When you use the Escape basic action, you can use your Acrobatics modifier instead of your unarmed attack modifier\./, "Las Acrobacias miden tu capacidad para llevar a cabo tareas que requieren coordinación y grácililidad. Cuando utilizas la accion básica Huir (pág. 416) puedes utilizar tu modificador por Acrobacias en lugar de tu modificador por ataque sin armas. También puedes utilizarlo para las acciones básicas de especialidad Detener una caída y Agarrarte a un saliente en lugar de Reflejos."],
+            [/Arcana measures how much you know about arcane magic and creatures\. Even if you’re untrained, you can Recall Knowledge\./, "Arcanos mide lo que sabes acerca de la magia y de las criaturas arcanas. Incluso si no estás entrenado, puedes Recordar conocimiento."],
+            [/Athletics allows you to perform deeds of physical prowess\. When you use the Escape basic action, you can use your Athletics modifier instead of your unarmed attack modifier\./, "El Atletismo te permite llevar a cabo proezas de vigor físico. La mayoría de las acciones de Atletismo te permiten moverte por el entorno (Nadar, Salto de altura, Salto de longitud, Trepar) o controlar el movimiento de tu oponente en combate (Apresar, Derribar, Desarmar, Empujar, Reposicionar). Cuando utilizas la acción básica Huir (pág. 416), puedes utilizar tu modificador por Atletismo en lugar de tu modificador por ataque sin armas."],
+            [/You can use this skill to create, understand, and repair items\. Even if you're untrained, you can Recall Knowledge\./, "Puedes utilizar esta habilidad para crear y para reparar objetos. Incluso si no estás entrenado, puedes Recordar conocimiento (NdT: para esta habilidad consideramos que Fabricar y Elaborar son sinónimos, como traducción de ‘Craft’)."],
+            [/You can trick and mislead others using disguises, lies, and other forms of subterfuge\./, "Puedes engañar y desorientar a otros utilizando disfraces, mentiras y otras formas de subterfugio. El Engaño a menudo tiene inconvenientes si te descubren, y a menudo lo mejor es haber abandonado la población para cuando eso sucede."],
+            [/You influence others through negotiation and flattery\./, "Influencias a otros mediante la negociación y la adulación, o buscas información mediante charlas amistosas."],
+            [/You bend others to your will using threats\./, "Doblegas a la tuya la voluntad de otros utilizando amenazas. A diferencia del Engaño o de la Diplomacia, la Intimidación es típicamente un instrumento romo, con poco espacio para los matices o la delicadeza."],
+            [/You have specialized information on a narrow topic\. Lore features many subcategories\. You might have Military Lore, Sailing Lore, Vampire Lore, or any similar subcategory of the skill\. Each subcategory counts as its own skill, so applying a skill increase to Planar Lore wouldn’t increase your proficiency with Sailing Lore, for example\./, "Dispones de información especializada sobre un tema acotado. Saber dispone de muchas subcategorías, como por ejemplo Saber (militar), Saber (navegación), Saber (vampiros) o cualquier subcategoría similar de la habilidad. Cada subcategoría cuenta como una habilidad por derecho propio, por lo que por ejemplo aplicar un incremento de habilidad a Saber (los Planos) no incrementaría tu competencia en Saber (navegación)."],
+            [/You can patch up wounds and help people recover from diseases and poisons\. Even if you’re untrained in Medicine, you can use it to Recall Knowledge\./, "Puedes curar heridas y ayudar a la gente a recuperarse de enfermedades y venenos. Tratar heridas es especialmente útil, puesto que permite a tu grupo aventurero curarse entre combates. Puede convertirse en aún más eficaz con dotes de habilidad como por ejemplo Recuperación continua (pág. 263) y Médico de sala (pág. 260). Incluso si no estás entrenado en Medicina, puedes utilizarla para Recordar conocimiento."],
+            [/You know a great deal about the natural world, and you command and train animals and magical beasts\. Even if you’re untrained in Nature, you can use it to Recall Knowledge\./, "Sabes mucho acerca del mundo natural, pudiendo comandar y entrenar a los animales y a las bestias mágicas. Incluso si no estás entrenado en Naturaleza, puedes utilizarla para Recordar conocimiento."],
+            [/You know a great deal about ancient philosophies, esoteric lore, obscure mysticism, and supernatural creatures\. Even if you’re untrained in Occultism, you can use it to Recall Knowledge\./, "Sabes mucho acerca de las filosofías antiguas, la sabiduría esotérica, el misticismo más oscuro y las criaturas sobrenaturales. Incluso si no estás entrenado en Ocultismo, puedes utilizarlo para Recordar conocimiento."],
+            [/You are skilled at a form of performance, using your talents to impress a crowd or make a living\./, "Eres hábil en una forma de interpretación, utilizando tu talento para impresionar a las multitudes o para ganarte la vida."],
+            [/The secrets of deities, dogma, faith, and the realms of divine creatures both sublime and sinister are open to you\. You also understand how magic works, though your training imparts a religious slant to that knowledge\. Even if you’re untrained in Religion, you can use it to Recall Knowledge\./, "Los secretos de los dioses, los dogmas, la fe y los reinos de las criaturas divinas, tanto las sublimes como las siniestras, están abiertos para ti. También comprendes cómo funciona la magia, aunque tu formación imparte un sesgo religioso a dicho conocimiento. Incluso si no estás entrenado en Religión, puedes utilizarla para Recordar conocimiento."],
+            [/You understand the people and systems that make civilization run, and you know the historical events that make societies what they are today\. Further, you can use that knowledge to navigate the complex physical, societal, and economic workings of settlements\. Even if you’re untrained in Society, you can use it for the following general skill actions\./, "Entiendes a la gente y a los sistemas que hacen funcionar a la civilización, y conoces los acontecimientos históricos que hacen que las sociedades sean lo que son hoy en día. Además, puedes utilizar dicho conocimiento para navegar por entre los complejos mecanismos físicos, societarios y económicos de los asentamientos."],
+            [/You are skilled at avoiding detection, allowing you to slip past foes, hide, or conceal an item\./, "Eres hábil en evitar la detección, lo que te permite pasar desapercibido por delante de tus enemigos, esconderte u ocultar un objeto."],
+            [/You are adept at living in the wilderness, foraging for food and building shelter, and with training you discover the secrets of tracking and hiding your trail\. Even if you’re untrained, you can still use Survival to Subsist\./, "Eres hábil en vivir en las tierras vírgenes, forrajeando en busca de comida y sabiendo construir refugios, y mediante el entrenamiento descubres los secretos de rastrear y de ocultar tu rastro. Incluso si no estás entrenado, sigues pudiendo utilizar Supervivencia para subsistir."],
+            [/You are trained in a particular set of skills favored by thieves and miscreants/, "Estas entrenado en un conjunto de habilidades en particular, típicas de ladrones y de facinerosos."],
+
             [/\bcurse\b/, "maldición"],
             [/\boccult\b/, "ocultismo"],
 
@@ -5051,6 +5123,7 @@ DB. support functions
             [/\blegendary in\b/, "rango legendario en"],
 
             [/\bAmmunition arrow\b/i, "Munición para arcos"],
+            [/\bAmmunition blowgun\b/i, "Munición para cerbatanas"],
             [/\bAmmunition bolt\b/i, "Munición para ballestas"],
             [/\bAmmunition sling bullet\b/i, "Munición para hondas"],
 
@@ -5078,16 +5151,17 @@ DB. support functions
             [/\bThalassic\b/, "Talásico"],
 
             // generic phrases from spell descriptions etc.
-            [/status bonus to damage rolls./, "por estatus a las tiradas de daño."],
+            [/status bonus to damage rolls\./, "por estatus a las tiradas de daño."],
             [/persistent acid damage\./, "daño persistente por ácido."],
-            [/vitality damage./, "daño por vitalidad."],
+            [/vitality damage\./, "daño por vitalidad."],
             [/slashing damage or/, "daño cortante o"],
             [/piercing damage, plus/, "daño perforante, más"],
             [/persistent fire damage\./, "daño persistente por fuego."],
-            [/until the start of your next turn./, "hasta el inicio de tu siguiente turno."],
+            [/until the start of your next turn\./, "hasta el inicio de tu siguiente turno."],
             [/-foot burst/, " pies explosión"],
             [/-foot cone/, " pies cono"],
             [/-foot emanation/, " pies emanación"],
+            [/worn gloves/, "guantes puestos"],
 
             [/\bconcentrate\b/, "concentrar"],
 
@@ -5838,7 +5912,7 @@ DB. support functions
         if (dynamicChecking) {
             jQuery(document).ready(waitForKeyElements("img", processPage));
             jQuery(document).ready(waitForKeyElements(".modal-content", processPage));
-            jQuery(document).ready(waitForKeyElements(".modal-content", processPage));
+            jQuery(document).on("click", ".section-menu", processPage);
         }
 
         // ==== DA. script button =================================================================|
